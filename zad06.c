@@ -93,7 +93,18 @@ void count_averages_arr(int *ages, int **names, int *weights, int n){
     int avg_age;
     float avg_weight;
 
-    
+    for(int i = 0; i<n; i++){
+
+        avg_age += ages[i];
+        avg_weight += weights[i];
+
+    }
+
+    avg_age /= n;
+
+    avg_weight /= n;
+
+    printf("Average age: %d\nAverage weight: %f", avg_age, avg_weight);
 
 
 }
