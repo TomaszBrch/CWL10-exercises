@@ -121,15 +121,29 @@ int main(){
 
     float weights[]={64.5,55.5,67.5,70.0};
 
+    printf("Implementation for a single struct: \n");
+
     find_oldest_struct(a, 4);
 
     printf("\n");
 
-    print_records(a, 4);
+    print_records_struct(a, 4);
 
     printf("\n");
 
-    count_averages(a, 4);
+    count_averages_struct(a, 4);
+
+    printf("Implementation for 3 seperate arrays: \n");
+
+    find_oldest_arr(ages, *names, weights, 4);
+
+    printf("\n");
+
+    print_records_arr(ages, *names, weights, 4);
+
+    printf("\n");
+
+    count_averages_arr(ages, *names, weights, 4);
 
 
     
