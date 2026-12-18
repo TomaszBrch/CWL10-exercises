@@ -25,10 +25,79 @@ void find_oldest_struct(struct Rec *a, int n){
 
     } 
 
-    printf("%s %d %f", a[idx].name, a[idx].age, a[idx].weight);
+    printf("%s, %d, %.2f\n", a[idx].name, a[idx].age, a[idx].weight);
+}
+
+    void print_records_struct(struct Rec *a, int n){
+
+
+    for(int i = 0; i<n; i++){
+        printf("%s, %d, %.2f\n", a[i].name, a[i].age, a[i].weight);
+
+    } 
+}
+
+void count_averages_struct(struct Rec *a, int n){
+
+    int avg_age=0;
+    float avg_weight=0;
+
+    for(int i = 0; i<n ; i++){
+
+        avg_age += a[i].age;
+
+        avg_weight += a[i].weight;
+
+    }
+
+    avg_age /= n;
+
+    avg_weight /= n;
+
+    printf("Average age is: %d\nAverage weight is: %.2f\n", avg_age, avg_weight);
+
+}
+
+void find_oldest_arr(int *ages, int **names, int *weights, int n){
+
+    int oldest = INT_MIN;
+    int idx;
+
+    for(int i = 0; i<n; i++){
+
+        if(ages[i]>oldest){
+
+            oldest = ages[i];
+
+            idx = i;
+        }
+
+    }
+
+    printf("%s, %d, %f\n", names[idx], ages[idx], weights[idx]);
 
 
 }
+
+void print_records_arr(int *ages, int **names, int *weights, int n){
+
+        for(int i = 0; i<n; i++){
+
+            printf("%s, %d, %f\n", names[i], ages[i], weights[i]);
+        }
+
+}
+
+void count_averages_arr(int *ages, int **names, int *weights, int n){
+
+    int avg_age;
+    float avg_weight;
+
+    
+
+
+}
+
 
 
 int main(){
@@ -42,6 +111,14 @@ int main(){
     float weights[]={64.5,55.5,67.5,70.0};
 
     find_oldest_struct(a, 4);
+
+    printf("\n");
+
+    print_records(a, 4);
+
+    printf("\n");
+
+    count_averages(a, 4);
 
 
     
