@@ -58,7 +58,7 @@ void count_averages_struct(struct Rec *a, int n){
 
 }
 
-void find_oldest_arr(int *ages, int **names, int *weights, int n){
+void find_oldest_arr(int *ages, char **names, float *weights, int n){
 
     int oldest = INT_MIN;
     int idx;
@@ -74,24 +74,24 @@ void find_oldest_arr(int *ages, int **names, int *weights, int n){
 
     }
 
-    printf("%s, %d, %f\n", names[idx], ages[idx], weights[idx]);
+    printf("%s, %d, %.2f\n", names[idx], ages[idx], weights[idx]);
 
 
 }
 
-void print_records_arr(int *ages, int **names, int *weights, int n){
+void print_records_arr(int *ages, char **names, float *weights, int n){
 
         for(int i = 0; i<n; i++){
 
-            printf("%s, %d, %f\n", names[i], ages[i], weights[i]);
+            printf("%s, %d, %.2f\n", names[i], ages[i], weights[i]);
         }
 
 }
 
-void count_averages_arr(int *ages, int **names, int *weights, int n){
+void count_averages_arr(int *ages, char **names, float *weights, int n){
 
-    int avg_age;
-    float avg_weight;
+    int avg_age=0;
+    float avg_weight=0;
 
     for(int i = 0; i<n; i++){
 
@@ -104,7 +104,7 @@ void count_averages_arr(int *ages, int **names, int *weights, int n){
 
     avg_weight /= n;
 
-    printf("Average age: %d\nAverage weight: %f", avg_age, avg_weight);
+    printf("Average age: %d\nAverage weight: %.2f", avg_age, avg_weight);
 
 
 }
@@ -123,6 +123,8 @@ int main(){
 
     printf("Implementation for a single struct: \n");
 
+    printf("\n");
+
     find_oldest_struct(a, 4);
 
     printf("\n");
@@ -133,19 +135,23 @@ int main(){
 
     count_averages_struct(a, 4);
 
+    printf("\n");
+
     printf("Implementation for 3 seperate arrays: \n");
 
-    find_oldest_arr(ages, *names, weights, 4);
+    
+
+    find_oldest_arr(ages, names, weights, 4);
 
     printf("\n");
 
-    print_records_arr(ages, *names, weights, 4);
+    print_records_arr(ages, names, weights, 4);
 
     printf("\n");
 
-    count_averages_arr(ages, *names, weights, 4);
+    count_averages_arr(ages, names, weights, 4);
 
-
+    printf("\n");
     
     return 0;
 }
