@@ -64,7 +64,7 @@ void search_by_field(Rec *a, Search_criteria s, int *count){
 
     Rec res[*count];
 
-    for(int i = 1; i<*count; i++){
+    for(int i = 1; i<*count+1; i++){
 
         if(strcmp(a[i].field_of_study, s.field_of_study)!=0 && strcmp(s.field_of_study, "")!=0 ){
             continue;
