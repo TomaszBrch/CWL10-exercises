@@ -62,6 +62,26 @@ void print_records(Rec *a, int *count){
 
 }
 
+void search_by_field(Rec *a, Search_c s, int *count){
+
+    Rec res[*count];
+
+    for(int i = 0; i<*count; i++){
+
+        if(s.field_of_study!="" && s.field_of_study == a[i].field_of_study){
+
+            res[i].field_of_study = a[i].field_of_study;
+
+            
+
+        }
+
+
+    }
+
+
+}
+
 
 int main(){
 
