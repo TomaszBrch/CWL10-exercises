@@ -68,12 +68,17 @@ void search_by_field(Rec *a, Search_c s, int *count){
 
     for(int i = 0; i<*count; i++){
 
-        if(s.field_of_study!="" && s.field_of_study == a[i].field_of_study){
+        if(s.field_of_study!=""){
 
-            res[i].field_of_study = a[i].field_of_study;
-
-            
-
+            if(a[i].field_of_study!=s.field_of_study){
+                break;
+            }
+            else if(s.name!=""){
+                if(a[i].name!=s.name){
+                    break;
+                }
+            }
+        
         }
 
 
