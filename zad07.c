@@ -3,6 +3,23 @@
 #include <string.h>
 #define MAX_RECORDS 50
 
+struct Search_criteria{
+
+    char *name;
+
+    int year;
+
+    char *field_of_study;
+
+    char student_id[8];
+
+
+}Search_criteria_default = {"", -1, "", ""};
+
+typedef struct Search_criteria Search_c;
+
+
+
 typedef struct Rec{
 
     char *name;
@@ -44,6 +61,7 @@ void print_records(Rec *a, int *count){
     }
 
 }
+
 
 int main(){
 
