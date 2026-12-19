@@ -3,7 +3,7 @@
 #include <string.h>
 #define MAX_RECORDS 50
 
-struct Search_criteria{
+typedef struct Search_criteria{
 
     char *name;
 
@@ -14,9 +14,7 @@ struct Search_criteria{
     char student_id[8];
 
 
-}Search_criteria_default = {"", -1, "", ""};
-
-typedef struct Search_criteria Search_c;
+}Search_criteria;
 
 
 
@@ -62,24 +60,27 @@ void print_records(Rec *a, int *count){
 
 }
 
-void search_by_field(Rec *a, Search_c s, int *count){
+void search_by_field(Rec *a, Search_criteria s, int *count){
 
     Rec res[*count];
 
-    for(int i = 0; i<*count; i++){
+    for(int i = 1; i<*count; i++){
 
-        if(s.field_of_study!=""){
-
-            if(a[i].field_of_study!=s.field_of_study){
-                break;
-            }
-            else if(s.name!=""){
-                if(a[i].name!=s.name){
-                    break;
-                }
-            }
-        
+        if(strcmp(a[i].field_of_study, s.field_of_study)!=0 && strcmp(s.field_of_study, "")!=0 ){
+            continue;
         }
+        if(strcmp(a[i].name, s.name)!=0 && strcmp(s.name, "")!=0){
+            continue;
+        }
+        if(strcmp(a[i].student_id, s.student_id)!=0 && strcmp(s.student_id, "")!=0){
+            continue;
+        }
+        if(a[i].year!=s.year && s.year != -1){
+            continue;
+        }
+        
+        printf("|%13d|%18s|%12d|%31s|%14s|\n", i, a[i].name,a[i].year, a[i].field_of_study, a[i].student_id);
+
 
 
     }
@@ -93,7 +94,7 @@ int main(){
     int count=0;
 
     Rec records[MAX_RECORDS];
-
+    Search_criteria criteria={"", -1, "", ""};
     add_record(records, "Adam Jones", 3, "Computer Science", "1234567", &count);
     add_record(records, "Emily Davis", 1, "Electrical Engineering", "1234568", &count);
     add_record(records, "Michael Brown", 2, "Mechanical Engineering", "1234569", &count);
@@ -145,7 +146,9 @@ int main(){
     add_record(records, "Isaac Morgan", 2, "Mechanical Engineering", "1234615", &count);
     add_record(records, "Audrey Bell", 3, "Biomedical Engineering", "1234616", &count);
 
-    print_records(records, &count);
+    search_by_field(records, criteria, &count);
+
+
 
 
 
