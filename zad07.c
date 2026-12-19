@@ -153,6 +153,13 @@ void search_by_field(Rec *a, Search_criteria s, int *count){
 
 }
 
+void sort_records(Rec *a, int *count){
+}
+
+void delete_record(Rec *a, int *count, int index){
+
+
+}
 
 int main(){
 
