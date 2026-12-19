@@ -154,4 +154,6 @@ int main(){
     printf("\n");
     
     return 0;
+
+    //Skorzystanie ze struktury jest wygodniejsze ponieważ wszystkie dane są od razu w jednej tablicy struktur i implementacja funkcji wymaga jedynie podania struktury jako argumentu zamiast osobnych 3 tablic. 
 }
