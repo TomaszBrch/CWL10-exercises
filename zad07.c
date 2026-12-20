@@ -196,7 +196,23 @@ int compare_records(Rec a, Rec b, Sort_field field, bool ascending){
 
 
 
-void sort_records(Rec *a, int *count, Sort_field field){
+void sort_records(Rec *a, int *count, Sort_field field, bool ascending){
+
+    for (int i = 1; i<*count; i++){
+
+        Rec key = a[i];
+        int j = i - 1;
+        
+
+        while(j >= 0 && compare_records(a[j], key, field, ascending)>0){
+
+            a[j+1] = a[j];
+
+            j = j - 1;
+
+        }
+        a[j + 1] = key;
+    }
 
 
 
