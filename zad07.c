@@ -307,6 +307,22 @@ int main(){
     
     search_by_field(records, criteria, &count);
 
+    //Demonstrating sorting functionality
+    printf("                         Sorting database by year in ascending order: \n");
+    sort_records(records, &count, SORT_YEAR, true);
+    print_records(records, &count);
+
+    printf("                         Sorting database by name in descending order: \n");
+    sort_records(records, &count, SORT_NAME, false);
+    print_records(records, &count);
+
+    //Demonstrating deleting functionality
+
+    printf("                                        Deleting record with index 42: \n");
+
+    delete_record(records, &count, 42);
+    print_records(records, &count);
+
 
 
 
