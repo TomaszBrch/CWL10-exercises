@@ -16,6 +16,18 @@ typedef struct Search_criteria{
 
 }Search_criteria;
 
+typedef struct Sort_criteria{
+
+    bool by_name;
+
+    bool by_year;
+
+    bool by_field_of_study;
+
+    bool by_student_id;
+
+}Sort_criteria;
+
 
 
 typedef struct Rec{
@@ -117,7 +129,7 @@ void print_records(Rec *a, int *count){
 
 
 
-    printf("|    Count    |        Name      |    Year    |         Field of study        |  Student ID  |\n"); 
+    printf("|    Index    |        Name      |    Year    |         Field of study        |  Student ID  |\n"); 
     printf("----------------------------------------------------------------------------------------------\n");
     for(int i = 0; i<*count; i++){
         printf("|%13d|%18s|%12d|%31s|%14s|\n", i, a[i].name,a[i].year, a[i].field_of_study, a[i].student_id);
@@ -153,10 +165,23 @@ void search_by_field(Rec *a, Search_criteria s, int *count){
 
 }
 
-void sort_records(Rec *a, int *count){
+void sort_records(Rec *a, int *count, Sort_criteria s){
+
+
+
 }
 
 void delete_record(Rec *a, int *count, int index){
+
+    Rec temp;
+
+    for(int i = index; i<*count-1; i++){
+
+        a[i] = a[i+1];
+
+    }
+
+    (*count)--;
 
 
 }
@@ -169,12 +194,14 @@ int main(){
     
     initialize_records(records, &count);
     
-    Search_criteria criteria={"", -1, "Biomedical Engineering", ""};
+    Search_criteria search_criteria={"", -1, "Biomedical Engineering", ""};
 
+    Sort_criteria Sort_criteria={false, false, false, false};
+    
     print_records(records, &count);
 
 
-
+    
 
 
 
