@@ -125,7 +125,7 @@ void initialize_records(Rec *a, int *count){
 void print_records(Rec *a, int *count){
 
 
-
+    printf("-------------------------------------------Database-------------------------------------------\n");
     printf("|    Index    |        Name      |    Year    |         Field of study        |  Student ID  |\n"); 
     printf("----------------------------------------------------------------------------------------------\n");
     for(int i = 0; i<*count; i++){
@@ -138,6 +138,13 @@ void search_by_field(Rec *a, Search_criteria s, int *count){
 
     Rec res[*count];
 
+    
+    printf("---------------------------------------Search Results-----------------------------------------\n");
+    
+    printf("|    Index    |        Name      |    Year    |         Field of study        |  Student ID  |\n"); 
+    printf("----------------------------------------------------------------------------------------------\n");
+    
+    
     for(int i = 0; i<*count; i++){
 
         if(strcmp(a[i].field_of_study, s.field_of_study)!=0 && strcmp(s.field_of_study, "")!=0 ){
@@ -170,20 +177,24 @@ int compare_records(Rec a, Rec b, Sort_field field, bool ascending){
 
         case SORT_NAME:
             result = strcmp(a.name, b.name);
+            break;
         case SORT_YEAR:
             if(a.year > b.year){
-                return 1;
+                result = 1;
             }
             else if(a.year < b.year){
-                return -1;
+                result = -1;
             }
             else{
-                return 0;
+                result = 0;
             }
+            break;
         case SORT_FIELD_OF_STUDY:
             result = strcmp(a.field_of_study, b.field_of_study);
+            break;
         case SORT_ID:
             result = strcmp(a.student_id, b.student_id);
+            break;
         default:
             result = 0;
 
@@ -241,9 +252,15 @@ int main(){
     
     initialize_records(records, &count);
     
-    Search_criteria search_criteria={"", -1, "Biomedical Engineering", ""};
+    Search_criteria search_criteria={"", -1, "Computer Science", ""};
     
+    sort_records(records, &count, SORT_YEAR, false);
+
     print_records(records, &count);
+
+    printf("\n");
+
+    search_by_field(records, search_criteria, &count);
 
 
     
