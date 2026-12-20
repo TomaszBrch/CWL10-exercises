@@ -16,18 +16,15 @@ typedef struct Search_criteria{
 
 }Search_criteria;
 
-typedef struct Sort_criteria{
+typedef enum {
 
-    bool by_name;
+    SORT_NAME=1,
+    SORT_YEAR=2,
+    SORT_FIELD_OF_STUDY=3,
+    SORT_ID=4
 
-    bool by_year;
 
-    bool by_field_of_study;
-
-    bool by_student_id;
-
-}Sort_criteria;
-
+}Sort_field;
 
 
 typedef struct Rec{
@@ -165,7 +162,41 @@ void search_by_field(Rec *a, Search_criteria s, int *count){
 
 }
 
-void sort_records(Rec *a, int *count, Sort_criteria s){
+int compare_records(Rec a, Rec b, Sort_field field, bool ascending){
+
+    int result = 0;
+
+    switch(field){
+
+        case SORT_NAME:
+            result = strcmp(a.name, b.name);
+        case SORT_YEAR:
+            if(a.year > b.year){
+                return 1;
+            }
+            else if(a.year < b.year){
+                return -1;
+            }
+            else{
+                return 0;
+            }
+        case SORT_FIELD_OF_STUDY:
+            result = strcmp(a.field_of_study, b.field_of_study);
+        case SORT_ID:
+            result = strcmp(a.student_id, b.student_id);
+        default:
+            result = 0;
+
+    }
+
+    return ascending ? result : -result;
+
+
+}
+
+
+
+void sort_records(Rec *a, int *count, Sort_field field){
 
 
 
@@ -195,8 +226,6 @@ int main(){
     initialize_records(records, &count);
     
     Search_criteria search_criteria={"", -1, "Biomedical Engineering", ""};
-
-    Sort_criteria Sort_criteria={false, false, false, false};
     
     print_records(records, &count);
 
