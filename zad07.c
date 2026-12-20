@@ -108,8 +108,7 @@ void initialize_records(Rec *a, int *count){
     {"Ellie Rogers", 3, "Environmental Science", "1234612"},
     {"Julian Reed", 1, "Neuroscience", "1234613"},
     {"Layla Cook", 4, "Electrical Engineering", "1234614"},
-    {"Isaac Morgan", 2, "Mechanical Engineering", "1234615"},
-    {"Audrey Bell", 3, "Biomedical Engineering", "1234616"}};
+    {"Audrey Bell", 3, "Biomedical Engineering", "1234615"}};
 
     int num_records = sizeof(sample_data) / sizeof(sample_data[0]);
 
@@ -251,16 +250,66 @@ int main(){
     Rec records[MAX_RECORDS];
     
     initialize_records(records, &count);
-    
-    Search_criteria search_criteria={"", -1, "Computer Science", ""};
-    
-    sort_records(records, &count, SORT_YEAR, false);
+    //Demonstration of print_records function
+    printf("                            Printing data base after adding records: \n");
 
-    print_records(records, &count);
+    print_records(records,&count);
 
     printf("\n");
 
-    search_by_field(records, search_criteria, &count);
+    //Demonstration of add_record function
+
+    printf("Adding a record (Isaac Morgan, 2 year, Mechanical Engineering, 12345616 ): \n");
+
+    add_record(records, "Isaac Morgan", 2, "Mechanical Engineering", "12345616", &count);
+
+    print_records(records,&count);
+
+    printf("\n");
+
+    //Demonstrating full database error handling
+
+    printf("      Adding another record to demonstrate handling of full database: \n");
+
+    add_record(records, "Isaac Morgan", 4, "Micro electronics", "12345617", &count);
+
+    printf("\n");
+
+    printf("                Printing data base again to show no data was damaged: \n");
+
+    print_records(records,&count);
+
+    //Demonstrating search functionality
+
+    printf("                         Searching for all Computer Science students: \n");
+
+    Search_criteria criteria = {"", -1, "Computer Science", ""};
+
+    
+    search_by_field(records, criteria, &count);
+    
+    printf("\n");
+
+    printf("                                 Searching for all 4th year students: \n");
+
+    criteria.year = 4;
+    criteria.field_of_study = "";
+    
+    search_by_field(records, criteria, &count);
+
+    printf("\n");
+    
+    printf("          Searching for all 2nd year Electrical Engineering students: \n");
+
+    criteria.year = 2;
+    criteria.field_of_study = "Electrical Engineering";
+
+    
+    search_by_field(records, criteria, &count);
+
+
+
+
 
 
     
